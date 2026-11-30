@@ -1,0 +1,5 @@
+{
+  "patch_replay_ms": 0.022,
+  "final_byte_match": true,
+  "scope": "Repeat application of three known changes; not full original debugging time."
+}

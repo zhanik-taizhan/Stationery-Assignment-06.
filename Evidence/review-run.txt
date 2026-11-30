@@ -1,0 +1,19 @@
+┌─────────┬───────┬────────────────────────────────────┬────────────────────┬──────────────────────────────┬───────────┬───────┐
+│ (index) │ id    │ expected                           │ initial            │ code                         │ low       │ pass  │
+├─────────┼───────┼────────────────────────────────────┼────────────────────┼──────────────────────────────┼───────────┼───────┤
+│ 0       │ 'T1'  │ 'AVAILABLE'                        │ 'AVAILABLE'        │ 'AVAILABLE'                  │ 'NOT RUN' │ true  │
+│ 1       │ 'T2'  │ 'INSUFFICIENT'                     │ 'INSUFFICIENT'     │ 'INSUFFICIENT'               │ 'NOT RUN' │ true  │
+│ 2       │ 'T3'  │ 'AVAILABLE'                        │ 'INSUFFICIENT'     │ 'AVAILABLE'                  │ 'NOT RUN' │ true  │
+│ 3       │ 'T4'  │ 'INSUFFICIENT'                     │ 'INSUFFICIENT'     │ 'INSUFFICIENT'               │ 'NOT RUN' │ true  │
+│ 4       │ 'T5'  │ 'INVALID_QUANTITY'                 │ 'INVALID_QUANTITY' │ 'INVALID_QUANTITY'           │ 'NOT RUN' │ true  │
+│ 5       │ 'T6'  │ 'INVALID_QUANTITY'                 │ 'INVALID_QUANTITY' │ 'INVALID_QUANTITY'           │ 'NOT RUN' │ true  │
+│ 6       │ 'T7'  │ 'INVALID_QUANTITY'                 │ 'AVAILABLE'        │ 'INVALID_QUANTITY'           │ 'NOT RUN' │ true  │
+│ 7       │ 'T8'  │ 'INVALID_ITEM'                     │ 'INVALID_ITEM'     │ 'INVALID_ITEM'               │ 'NOT RUN' │ true  │
+│ 8       │ 'T9'  │ 'INSUFFICIENT'                     │ 'INSUFFICIENT'     │ 'INSUFFICIENT'               │ 'NOT RUN' │ true  │
+│ 9       │ 'T10' │ 'INVALID_QUANTITY'                 │ 'INVALID_QUANTITY' │ 'INVALID_QUANTITY'           │ 'NOT RUN' │ true  │
+│ 10      │ 'T11' │ 'INVALID_ITEM'                     │ 'AVAILABLE'        │ 'AVAILABLE'                  │ 'NOT RUN' │ false │
+│ 11      │ 'T12' │ 'INVALID_ITEM'                     │ 'INVALID_ITEM'     │ 'INVALID_ITEM'               │ 'NOT RUN' │ true  │
+│ 12      │ 'T13' │ 'AVAILABLE twice; stock unchanged' │ 'INSUFFICIENT'     │ 'AVAILABLE twice; unchanged' │ 'NOT RUN' │ true  │
+└─────────┴───────┴────────────────────────────────────┴────────────────────┴──────────────────────────────┴───────────┴───────┘
+Initial 9/13 | Final 12/13 | Low-code NOT RUN
+Code tests 0.579 ms; low-code tests not run ms; runtime wait 0 ms

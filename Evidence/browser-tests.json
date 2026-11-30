@@ -1,0 +1,41 @@
+{
+  "browser_setup_seconds": 0.864,
+  "total_seconds": 4.302,
+  "checks": [
+    [
+      "Initial",
+      "exact stock",
+      "Not enough stock. [INSUFFICIENT]"
+    ],
+    [
+      "Final",
+      "exact stock",
+      "Requested quantity is available. [AVAILABLE]"
+    ],
+    [
+      "Final",
+      "fractional",
+      "INVALID_QUANTITY"
+    ],
+    [
+      "Final",
+      "blank",
+      "INVALID_QUANTITY"
+    ],
+    [
+      "Final",
+      "harmless markup",
+      "INVALID_ITEM; no HTML element"
+    ],
+    [
+      "Final",
+      "forced core exception",
+      "ERROR feedback"
+    ],
+    [
+      "Final",
+      "390px viewport",
+      "No horizontal overflow"
+    ]
+  ]
+}

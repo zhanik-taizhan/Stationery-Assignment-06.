@@ -1,0 +1,220 @@
+[
+  {
+    "id": "a600000000000001",
+    "type": "tab",
+    "label": "Assignment 06 - Stock Checker",
+    "disabled": false,
+    "info": "Fictional inventory. HTTP input, validation, visual decisions, fixed JSON outputs. No credentials or external connectors."
+  },
+  {
+    "id": "a600000000000002",
+    "type": "http in",
+    "z": "a600000000000001",
+    "name": "GET stock page",
+    "x": 130,
+    "y": 80,
+    "wires": [
+      [
+        "a600000000000003"
+      ]
+    ],
+    "url": "/stock",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": ""
+  },
+  {
+    "id": "a600000000000003",
+    "type": "template",
+    "z": "a600000000000001",
+    "name": "Stock form",
+    "x": 350,
+    "y": 80,
+    "wires": [
+      [
+        "a600000000000004"
+      ]
+    ],
+    "field": "payload",
+    "fieldType": "msg",
+    "format": "html",
+    "syntax": "plain",
+    "template": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Stationery Stock Checker</title><style>*{box-sizing:border-box}body{font:16px system-ui,sans-serif;background:#f4f5f6;color:#20252a;margin:0}header{background:#29343e;color:white;padding:20px 5%;font-weight:700}main{max-width:780px;margin:36px auto;padding:0 20px}h1{font-size:32px;margin:8px 0}small{color:#555}section{background:white;border:1px solid #d9dde1;border-radius:10px;padding:24px;margin:20px 0}table{width:100%;border-collapse:collapse}td,th{text-align:left;border-bottom:1px solid #ddd;padding:10px}label{display:block;font-weight:600;margin:12px 0 6px}select,input,button{font:inherit;padding:12px;border-radius:6px;border:1px solid #a7afb5;width:100%}button{background:#29343e;color:white;border:0;margin:18px 0;cursor:pointer}#result{padding:14px;background:#eee;border-radius:6px;min-height:48px;overflow-wrap:anywhere}footer{font-size:13px;color:#555}</style><header>STATIONERY / Assignment 06</header><main><small>LOW-CODE / NODE-RED</small><h1>Stationery Stock Checker</h1><p>Check fictional inventory without reserving or changing stock.</p><section><h2>Current stock</h2><table><tr><th>Item</th><th>Units</th></tr><tr><td>Pen</td><td>12</td></tr><tr><td>Notebook</td><td>5</td></tr><tr><td>Folder</td><td>0</td></tr></table></section><section><h2>Check request</h2><form id=\"form\" novalidate><label for=\"item\">Item</label><select id=\"item\"><option value=\"PEN\">Pen</option><option value=\"NOTEBOOK\">Notebook</option><option value=\"FOLDER\">Folder</option></select><label for=\"qty\">Quantity (1\u2013100, whole units)</label><input id=\"qty\" type=\"number\" step=\"1\" value=\"5\"><button type=\"submit\">Check availability</button></form><div id=\"result\" role=\"status\" aria-live=\"polite\">Choose an item and quantity.</div></section><footer>Fictional data only. No account, reservation, or database.</footer></main><script>const form=document.getElementById('form'),result=document.getElementById('result');form.addEventListener('submit',async e=>{e.preventDefault();try{const raw=document.getElementById('qty').value;const r=await fetch('/stock/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({item:document.getElementById('item').value,quantity:raw.trim()===''?null:Number(raw)})});if(!r.ok)throw Error('HTTP');const d=await r.json();result.textContent=d.message+' ['+d.reason+']';}catch{result.textContent='Check failed. Try again. [ERROR]';}});</script></html>",
+    "output": "str"
+  },
+  {
+    "id": "a600000000000004",
+    "type": "http response",
+    "z": "a600000000000001",
+    "name": "Serve HTML",
+    "x": 570,
+    "y": 80,
+    "wires": [],
+    "statusCode": "",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "X-Content-Type-Options": "nosniff"
+    }
+  },
+  {
+    "id": "a600000000000005",
+    "type": "http in",
+    "z": "a600000000000001",
+    "name": "POST check",
+    "x": 130,
+    "y": 220,
+    "wires": [
+      [
+        "a600000000000006"
+      ]
+    ],
+    "url": "/stock/check",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": ""
+  },
+  {
+    "id": "a600000000000006",
+    "type": "function",
+    "z": "a600000000000001",
+    "name": "Validate input / sample stock",
+    "x": 360,
+    "y": 220,
+    "wires": [
+      [
+        "a600000000000007"
+      ]
+    ],
+    "func": "const stock = Object.freeze({ PEN:12, NOTEBOOK:5, FOLDER:0 });\nconst p = msg.payload || {};\nmsg.valid = false;\nif (typeof p.item !== 'string' || !Object.hasOwn(stock,p.item)) {\n  msg.payload = {available:false,reason:'INVALID_ITEM',message:'Select a known item.'};\n} else if (typeof p.quantity !== 'number' || !Number.isInteger(p.quantity) || p.quantity < 1 || p.quantity > 100) {\n  msg.payload = {available:false,reason:'INVALID_QUANTITY',message:'Enter a whole quantity from 1 to 100.'};\n} else {\n  msg.valid = true; msg.quantity = p.quantity; msg.stock = stock[p.item];\n}\nmsg.headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};\nreturn msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "a600000000000007",
+    "type": "switch",
+    "z": "a600000000000001",
+    "name": "Valid input?",
+    "x": 580,
+    "y": 220,
+    "wires": [
+      [
+        "a600000000000008"
+      ],
+      [
+        "a60000000000000c"
+      ]
+    ],
+    "property": "valid",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "true"
+      },
+      {
+        "t": "else"
+      }
+    ],
+    "checkall": "false",
+    "repair": false,
+    "outputs": 2
+  },
+  {
+    "id": "a600000000000008",
+    "type": "switch",
+    "z": "a600000000000001",
+    "name": "Quantity <= stock?",
+    "x": 800,
+    "y": 180,
+    "wires": [
+      [
+        "a60000000000000a"
+      ],
+      [
+        "a60000000000000b"
+      ]
+    ],
+    "property": "quantity",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "lte",
+        "v": "stock",
+        "vt": "msg"
+      },
+      {
+        "t": "else"
+      }
+    ],
+    "checkall": "false",
+    "repair": false,
+    "outputs": 2
+  },
+  {
+    "id": "a60000000000000a",
+    "type": "change",
+    "z": "a600000000000001",
+    "name": "Available",
+    "x": 1030,
+    "y": 140,
+    "wires": [
+      [
+        "a60000000000000c"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "{\"available\":true,\"reason\":\"AVAILABLE\",\"message\":\"Requested quantity is available.\"}",
+        "tot": "json"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from_": "",
+    "to": "",
+    "reg": false
+  },
+  {
+    "id": "a60000000000000b",
+    "type": "change",
+    "z": "a600000000000001",
+    "name": "Insufficient",
+    "x": 1030,
+    "y": 220,
+    "wires": [
+      [
+        "a60000000000000c"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "{\"available\":false,\"reason\":\"INSUFFICIENT\",\"message\":\"Not enough stock.\"}",
+        "tot": "json"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from_": "",
+    "to": "",
+    "reg": false
+  },
+  {
+    "id": "a60000000000000c",
+    "type": "http response",
+    "z": "a600000000000001",
+    "name": "JSON result",
+    "x": 1250,
+    "y": 300,
+    "wires": [],
+    "statusCode": "",
+    "headers": {}
+  }
+]
